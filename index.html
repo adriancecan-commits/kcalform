@@ -3,52 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KcalForm — Support</title>
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:#F6F4EE; color:#1D1B18; margin:0; line-height:1.55; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  h2 { font-size: 19px; margin: 28px 0 8px; }
-  p, li { font-size: 16px; }
-  .muted { color:#66615A; font-size:14px; }
-  .card { background:#fff; border-radius:18px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-  a { color:#2E7D4F; }
-</style>
+<title>KcalForm: calorie and macro plan for iPhone</title>
+<meta name="description" content="Free calorie and macro calculator that changes your target with each training day, and the iPhone app that keeps adjusting it from your own data.">
+<link rel="canonical" href="https://kcalform.com/">
+<meta property="og:title" content="KcalForm: calorie and macro plan for iPhone">
+<meta property="og:description" content="Calculate your calories and macros for every day of your training week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kcalform.com/">
+<meta property="og:image" content="https://kcalform.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12301F">
+<link rel="icon" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="hero">
+  <nav class="bar wrap">
+    <a class="brand" href="#top"><img src="img/icon-180.png" width="36" height="36" alt="">KcalForm</a>
+    <div class="links">
+      <a href="#calculator" data-t="nav_calc">Calculator</a>
+      <a href="#app" data-t="nav_app">The app</a>
+      <a href="#support" data-t="nav_support">Support</a>
+    </div>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="ro">Română</option><option value="de">Deutsch</option>
+      <option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option>
+    </select>
+  </nav>
+  <div class="wrap hero-grid" id="top">
+    <div class="pitch">
+      <h1 data-t="h1">Eat for the day you’re actually having.</h1>
+      <p class="lead" data-t="lead">A heavy gym day and a day on the sofa don’t need the same calories. KcalForm gives each day its own target, then corrects it from what you eat and how your weight moves.</p>
+      <div class="cta">
+        <a class="btn" href="#calculator" data-t="cta">Calculate my plan</a>
+        <span class="store" data-store data-t="soon">Coming soon to the App Store for iPhone</span>
+      </div>
+    </div>
+    <div class="phone hero-phone"><img src="img/today.webp" width="600" height="1303" data-alt="alt_today" alt="KcalForm Today screen: average weight, calories left and the daily check-in"></div>
+  </div>
+</header>
+
 <main>
-<h1>KcalForm</h1>
-<p class="muted">Calorie &amp; macro plan for iPhone</p>
+<section id="calculator" class="wrap">
+  <div class="head">
+    <h2 data-t="calc_h">Your calories, day by day</h2>
+    <p data-t="calc_p">These are the same starting formulas the app uses. We filled in an example, so replace it with your numbers. Everything is calculated in your browser and nothing you type is sent anywhere.</p>
+  </div>
+  <div class="calc">
+    <form id="form" novalidate>
+      <fieldset class="seg"><legend data-t="f_units">Units</legend>
+        <label><input type="radio" name="units" value="m" checked><span>kg, cm</span></label>
+        <label><input type="radio" name="units" value="i"><span>lb, ft</span></label>
+      </fieldset>
+      <fieldset class="seg"><legend data-t="f_sex">Sex</legend>
+        <label><input type="radio" name="sex" value="male" checked><span data-t="male">Man</span></label>
+        <label><input type="radio" name="sex" value="female"><span data-t="female">Woman</span></label>
+      </fieldset>
+      <div class="row3">
+        <label class="fld"><span data-t="f_age">Age</span><input id="age" inputmode="numeric" autocomplete="off" value="35"></label>
+        <label class="fld metric"><span data-t="f_height">Height</span><span class="in"><input id="cm" inputmode="decimal" autocomplete="off" value="178"><i>cm</i></span></label>
+        <div class="fld imperial" hidden><span id="hl" data-t="f_height">Height</span><span class="pair"><span class="in"><input id="ft" inputmode="numeric" aria-label="ft" autocomplete="off"><i>ft</i></span><span class="in"><input id="inch" inputmode="decimal" aria-label="in" autocomplete="off"><i>in</i></span></span></div>
+        <label class="fld"><span data-t="f_weight">Weight</span><span class="in"><input id="weight" inputmode="decimal" autocomplete="off" value="82"><i class="wu">kg</i></span></label>
+      </div>
+      <fieldset class="seg"><legend data-t="f_goal">Goal</legend>
+        <label><input type="radio" name="goal" value="lose" checked><span data-t="lose">Weight loss</span></label>
+        <label><input type="radio" name="goal" value="maintain"><span data-t="maintain">Maintenance</span></label>
+        <label><input type="radio" name="goal" value="gain"><span data-t="gain">Muscle gain</span></label>
+      </fieldset>
+      <div class="row2" id="loseBox">
+        <fieldset class="seg"><legend data-t="f_rate">Body weight lost per week</legend>
+          <label><input type="radio" name="rate" value="0.5" checked><span data-n="0.5"></span></label>
+          <label><input type="radio" name="rate" value="0.75"><span data-n="0.75"></span></label>
+          <label><input type="radio" name="rate" value="1"><span data-n="1"></span></label>
+        </fieldset>
+        <label class="fld"><span data-t="f_target">Target weight (optional)</span><span class="in"><input id="target" inputmode="decimal" autocomplete="off"><i class="wu">kg</i></span></label>
+      </div>
+      <div class="row2">
+        <label class="fld"><span data-t="f_steps">Steps per day, outside training</span>
+          <select id="steps"><option value="1.2" data-t="s1">under 5,000</option><option value="1.3" selected data-t="s2">5,000 to 8,000</option><option value="1.4" data-t="s3">8,000 to 12,000</option><option value="1.5" data-t="s4">over 12,000</option></select></label>
+        <label class="fld"><span data-t="f_exp">Lifting experience</span>
+          <select id="exp"><option value="b" data-t="e1">under 1 year</option><option value="i" selected data-t="e2">1 to 3 years</option><option value="a" data-t="e3">over 3 years</option></select></label>
+      </div>
+      <fieldset class="week"><legend data-t="f_week">Your training week. Tap a day to change it.</legend><div id="days"></div></fieldset>
+      <div class="row2">
+        <label class="fld"><span data-t="f_ks">Calories burned, strength session</span><span class="in"><input id="ks" inputmode="numeric" autocomplete="off" value="300"><i>kcal</i></span></label>
+        <label class="fld"><span data-t="f_kc">Calories burned, cardio session</span><span class="in"><input id="kc" inputmode="numeric" autocomplete="off" value="450"><i>kcal</i></span></label>
+      </div>
+      <fieldset class="health"><legend data-t="f_health">Tick anything that applies to you</legend>
+        <label><input type="checkbox" id="preg"><span data-t="c_preg">I’m pregnant or breastfeeding</span></label>
+        <label><input type="checkbox" id="ed"><span data-t="c_ed">I have or have had an eating disorder</span></label>
+        <label><input type="checkbox" id="kid"><span data-t="c_kid">I have kidney disease</span></label>
+        <label><input type="checkbox" id="dia"><span data-t="c_dia">I have diabetes treated with insulin or sulfonylureas, or I take weight-loss medication</span></label>
+        <label id="docBox" hidden><input type="checkbox" id="doc"><span data-t="c_doc">I have talked to my doctor about changing how I eat</span></label>
+      </fieldset>
+    </form>
 
-<div class="card">
-<p><strong>Support:</strong> write to <a href="mailto:adrian.cecan@gmail.com">adrian.cecan@gmail.com</a>. We usually reply within 2 business days. English, Romanian and Russian are welcome.</p>
-</div>
+    <div class="result" id="result">
+      <p class="msg" id="msg" role="status" hidden></p>
+      <div id="out">
+        <p class="rt" id="rDay" aria-live="polite"></p>
+        <p class="big"><span id="rK"></span> <small>kcal</small></p>
+        <div class="bars" id="bars"></div>
+        <dl class="macros">
+          <div class="p"><dt data-t="protein">Protein</dt><dd id="mP"></dd></div>
+          <div class="c"><dt data-t="carbs">Carbs</dt><dd id="mC"></dd></div>
+          <div class="f"><dt data-t="fat">Fat</dt><dd id="mF"></dd></div>
+        </dl>
+        <dl class="kv" id="kv"></dl>
+        <p class="note" id="note" hidden></p>
+        <button type="button" class="btn small" id="copy"></button>
+      </div>
+    </div>
+  </div>
+  <details class="how">
+    <summary data-t="how_h">How this is calculated</summary>
+    <ul>
+      <li data-t="how1">Resting metabolism comes from the Mifflin-St Jeor equation: 10 × kg + 6.25 × cm − 5 × age, then + 5 for men or − 161 for women.</li>
+      <li data-t="how2">Everyday expenditure is resting metabolism × 1.2 to 1.5, depending on your steps. Training is added only on the days you train.</li>
+      <li data-t="how3">A kilogram of body weight counts as 7,700 kcal. The deficit stays between 100 and 1,000 kcal a day, and a muscle-gain surplus never exceeds 20% of everyday expenditure.</li>
+      <li data-t="how4">The target never goes below your personal minimum: your resting metabolism, or 1,500 kcal for men and 1,200 for women if that is higher. Training days add half of what you burned.</li>
+      <li data-t="how5">Protein is 1.8 to 2.2 g per kg when losing weight and 1.4 to 1.8 g otherwise. Fat is 25 to 30% of calories and carbs are the rest.</li>
+    </ul>
+    <p><span data-t="sources">Sources:</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield 2005</a>,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/24864135/">Helms 2014</a>,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/28642676/">ISSN 2017</a>,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/31247944/">Iraki 2019</a>,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/17848938/">Hall 2008</a>,
+      <a href="https://medlineplus.gov/ency/patientinstructions/000885.htm">MedlinePlus (NIH)</a></p>
+  </details>
+</section>
 
-<h2>Subscriptions</h2>
-<ul>
-<li>KcalForm is available with a yearly subscription (7-day free trial) or a monthly subscription.</li>
-<li>To cancel or change your plan: iPhone Settings → your name → Subscriptions → KcalForm. Cancel at least 24 hours before the end of the current period to avoid renewal.</li>
-<li>New iPhone or reinstalled the app? Open KcalForm → Settings → Subscription → Restore Purchases.</li>
-<li>Refunds are handled by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-</ul>
+<section id="app" class="app">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="app_h">A formula is only a first guess. The app learns the rest.</h2>
+      <p data-t="app_p">Two people with the same age, height and weight can burn very different amounts. Every Monday, KcalForm compares what you ate with how your weight really moved, and recalibrates your targets. After about three weeks of logging, they are based on you.</p>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" role="region" data-al="strip" aria-label="App screens">
+    <figure><div class="phone"><img loading="lazy" src="img/trend.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a1h">Your trend, not the daily scale</b><span data-t="a1">A smoothed average weight ignores the ups and downs of water and salt.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="img/checkin.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a2h">A check-in that counts</b><span data-t="a2">If your strength drops or you sleep badly several days in a row, the deficit eases off.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="img/still.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a3h">What you can still eat today</b><span data-t="a3">Portions of foods you usually eat that still fit your calories and macros.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="img/food.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a4h">Quick logging</b><span data-t="a4">Almost 4,000 foods, a barcode scanner, favourites and yesterday’s meal again in one tap.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="img/ai.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a5h">A meal from a photo</b><span data-t="a5">Send the photo to the AI chat you already use, then paste its answer into KcalForm.</span></figcaption></figure>
+    <figure><div class="phone"><img loading="lazy" src="img/plan.webp" width="600" height="1303" alt=""></div><figcaption><b data-t="a6h">Every number explained</b><span data-t="a6">Your plan shows the formula and the study behind each target.</span></figcaption></figure>
+  </div>
+  <div class="wrap facts">
+    <div><h3 data-t="b1h">Your data stays on your iPhone</h3><p data-t="b1">No account, no ads, no tracking. You can export everything at any time.</p></div>
+    <div><h3 data-t="b2h">One subscription, no free tier</h3><p data-t="b2">$39.99 or €39.99 a year with a 7-day free trial, or $7.99 or €7.99 a month without a trial. The App Store shows the price in your currency.</p></div>
+    <div><h3 data-t="b3h">In six languages</h3><p data-t="b3">English, German, French, Spanish, Russian and Romanian, in metric or imperial units. For iPhone with iOS 17 or later.</p></div>
+  </div>
+</section>
 
-<h2>Your data</h2>
-<ul>
-<li>Your data stays on your iPhone. There is no account and no server.</li>
-<li>Back it up anytime: Settings → Your data → Export. Restore it with Import.</li>
-<li>Deleting the app deletes its data, unless you exported it first.</li>
-</ul>
-
-<h2>Apple Health</h2>
-<p>Optional and off by default. KcalForm reads only your workouts (type, duration, active calories). Turn it on in KcalForm → Settings → Apple Health, and manage access in the Health app → your profile picture (top right) → Privacy → Apps → KcalForm.</p>
-
-<h2>Links</h2>
-<ul>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple standard EULA)</a></li>
-</ul>
-
-<p class="muted">KcalForm provides general nutrition estimates and is not medical advice.</p>
+<section id="support" class="wrap support">
+  <div class="head">
+    <h2 data-t="sup_h">Support</h2>
+    <p><span data-t="sup_p">Write to us and we usually reply within 2 business days. English, Romanian and Russian are welcome.</span></p>
+    <p><a class="mail" href="mailto:adrian.cecan@gmail.com">adrian.cecan@gmail.com</a></p>
+  </div>
+  <div class="faq">
+    <h3 data-t="q1">How do I cancel or change my subscription?</h3>
+    <p data-t="r1">Open iPhone Settings → your name → Subscriptions → KcalForm. Cancel at least 24 hours before the end of the current period to avoid renewal.</p>
+    <h3 data-t="q2">I have a new iPhone or reinstalled the app</h3>
+    <p data-t="r2">Open KcalForm → Settings → Subscription → Restore purchases.</p>
+    <h3 data-t="q3">How do I get a refund?</h3>
+    <p><span data-t="r3">Refunds are handled by Apple:</span> <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></p>
+    <h3 data-t="q4">How do I back up my data?</h3>
+    <p data-t="r4">Your data stays on your iPhone. Save a copy with Settings → Your data → Export data and restore it with Import from file. Deleting the app deletes its data, unless you exported it first.</p>
+    <h3 data-t="q5">What does KcalForm read from Apple Health?</h3>
+    <p data-t="r5">Only your workouts: type, duration and active calories. It is optional and off by default. Turn it on in KcalForm → Settings → Apple Health, and manage access in the Health app → your profile picture (top right) → Privacy → Apps → KcalForm.</p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p data-t="med">KcalForm is for adults. It provides general nutrition estimates and is not medical advice. Talk to your doctor before starting a diet if you have a medical condition.</p>
+    <p class="flinks"><a href="privacy.html" data-t="privacy">Privacy Policy</a> <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-t="terms">Terms of Use (Apple standard EULA)</a> <span>© 2026 Andrian Cecan, Chișinău, Moldova</span></p>
+    <p class="tm" data-t="tm">Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
