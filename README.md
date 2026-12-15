@@ -9,3 +9,5 @@ Site-ul public KcalForm (GitHub Pages, fără build și fără dependențe).
 - `fonts/`: Onest, licența OFL.
 
 **După lansare:** pune linkul din App Store în `APP_STORE_URL`, prima constantă din `app.js`.
+
+**La fiecare schimbare** în `style.css`, `i18n.js` sau `app.js`: mărește `?v=` în `index.html`, altfel browserele pot afișa o vreme fișierul vechi.
