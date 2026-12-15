@@ -156,7 +156,12 @@ if (typeof document !== 'undefined') (() => {
   $('#copy').onclick = async () => {
     if (!last) return;
     const t = ['KcalForm', ...last.days.map((d, i) => `${cap(day(i, 'long'))} (${tr(d.type).toLowerCase()}): ${nf(d.k)} kcal, ${tr('protein')} ${d.P} g, ${tr('carbs')} ${d.C} g, ${tr('fat')} ${d.F} g`), 'https://kcalform.com'].join('\n');
-    let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; }
+    let ok = true;
+    try { await navigator.clipboard.writeText(t); }
+    catch { // older browsers, or the page opened without https
+      const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove();
+    }
     $('#copy').textContent = tr(ok ? 'copied' : 'copyfail');
   };
   $('#form').addEventListener('submit', e => e.preventDefault());
