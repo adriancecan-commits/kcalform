@@ -11,3 +11,11 @@ Site-ul public KcalForm (GitHub Pages, fără build și fără dependențe).
 **După lansare:** pune linkul din App Store în `APP_STORE_URL`, prima constantă din `app.js`.
 
 **La fiecare schimbare** în `style.css`, `i18n.js` sau `app.js`: mărește `?v=` în `index.html`, altfel browserele pot afișa o vreme fișierul vechi.
+
+## Linkul mesei din ChatGPT / Claude (Universal Link, din KcalForm 1.66)
+
+- `.well-known/apple-app-site-association`: spune iOS-ului că `kcalform.com/log` aparține aplicației (App ID `A62WLL25D5.md.cecan.kcalform`). Trebuie să rămână la această adresă, fără redirect. Nu se șterge și nu se redenumește.
+- `.nojekyll`: fără el GitHub Pages ascunde folderul `.well-known` (404) și linkul nu mai deschide aplicația.
+- `log.html` (`kcalform.com/log#…`): pagina de rezervă când aplicația nu e instalată. Masa e după `#`, deci nu ajunge la niciun server; textul din link se pune doar cu `textContent`. **După lansare:** pune linkul App Store și în `APP_STORE_URL` din `log.html`.
+- Verificare: `https://app-site-association.cdn-apple.com/a/v1/kcalform.com` arată ce a preluat Apple (cache de câteva ore).
+

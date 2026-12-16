@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A62WLL25D5.md.cecan.kcalform"],
+        "components": [
+          { "/": "/log", "comment": "Meal estimated by ChatGPT / Claude, opened in the KcalForm app" },
+          { "/": "/log/*" },
+          { "/": "/log.html" }
+        ]
+      }
+    ]
+  }
+}
