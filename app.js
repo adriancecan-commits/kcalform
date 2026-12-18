@@ -13,7 +13,11 @@ function plan(p) {
   const { kg, cm } = p, h2 = (cm / 100) ** 2, bmi = kg / h2;
   const bmr = 10 * kg + 6.25 * cm - 5 * p.age + (p.sex === 'male' ? 5 : -161);
   const base = p.base ?? bmr * p.steps;                                   // everyday expenditure, no training
-  const restMin = r10(Math.max(p.sex === 'male' ? 1500 : 1200, bmr));
+  // Personal minimum (app 1.87, rule 7.3): BMI < 25 → max(sex floor, BMR); BMI 25–29.9 / ≥ 30 → the minimum leaves
+  // room for a deficit of at least 500 / 750 kcal a day (AHA/ACC/TOS 2013): max(sex floor, min(BMR, base − 500 / 750)).
+  // The app also keeps a 0.5 BMI step back before leaving a tier (average-weight history); the calculator has one weight.
+  const guaranteed = bmi >= 30 ? 750 : bmi >= 25 ? 500 : 0;
+  const restMin = r10(Math.max(p.sex === 'male' ? 1500 : 1200, guaranteed ? Math.min(bmr, base - guaranteed) : bmr));
   const burn = t => t === 'strength' ? p.ks : t === 'cardio' ? p.kc : 0;
   const avgEx = p.week.reduce((s, t) => s + burn(t), 0) / 7;
   let delta = 0;
