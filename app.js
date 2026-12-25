@@ -27,7 +27,7 @@ function plan(p) {
 
   const macros = k => {
     const w = bmi >= 30 ? 25 * h2 : kg;
-    let g = p.goal === 'lose' ? (p.exp === 'b' ? 1.8 : 2.2) : p.goal === 'maintain' ? (p.week.includes('strength') ? 1.8 : 1.4) : 1.8;
+    let g = p.goal === 'lose' ? (p.exp === 'b' ? 1.8 : 2.2) : p.goal === 'maintain' ? (p.week.includes('strength') ? 1.8 : 1.4) : p.exp === 'a' ? 2 : 1.8;
     if (p.kidney) g = .8;
     const P = r5(p.prot ?? g * w), carbs = F => Math.floor((k - P * 4 - F * 9) / 20) * 5;
     let F = r5(k * (p.goal === 'maintain' ? .3 : .25) / 9), C = carbs(F);
